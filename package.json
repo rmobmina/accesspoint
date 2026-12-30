@@ -1,0 +1,22 @@
+{
+  "name": "accesspoint",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AccessPoint: SharePoint Accessibility, Design & Website Quality Centre",
+  "workspaces": [
+    "packages/core"
+    
+    
+  ],
+  "engines": {
+    "node": ">=22.14.0 <23.0.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @accesspoint/core && npm run build -w @accesspoint/studio && npm run build -w @accesspoint/auditor",
+    "test": "npm run test -w @accesspoint/core && npm run test -w @accesspoint/studio && npm run test -w @accesspoint/auditor",
+    "dev:studio": "npm run dev -w @accesspoint/studio",
+    "dev:auditor": "npm run dev -w @accesspoint/auditor",
+    "audit": "npm run cli -w @accesspoint/auditor --",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

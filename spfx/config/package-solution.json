@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "accesspoint-spfx-client-side-solution",
+    "id": "6c8f6b8c-44db-4f58-a01d-e4128f157f88",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "accesspoint-spfx description"
+      },
+      "longDescription": {
+        "default": "accesspoint-spfx description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "accesspoint-spfx Feature",
+        "description": "The feature that activates elements of the accesspoint-spfx solution.",
+        "id": "d414a42a-487b-48e4-bcb7-51d0c6074c7b",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/accesspoint-spfx.sppkg"
+  }
+}

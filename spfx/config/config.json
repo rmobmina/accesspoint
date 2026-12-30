@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "access-point-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/accessPoint/AccessPointWebPart.js",
+          "manifest": "./src/webparts/accessPoint/AccessPointWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "AccessPointWebPartStrings": "lib/webparts/accessPoint/loc/{locale}.js"
+  }
+}

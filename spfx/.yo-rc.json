@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "accesspoint-spfx",
+    "environment": "spo",
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "AccessPoint",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.23.3",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "accesspoint-spfx",
+    "libraryId": "6c8f6b8c-44db-4f58-a01d-e4128f157f88",
+    "packageManager": "npm",
+    "solutionShortDescription": "accesspoint-spfx description",
+    "skipFeatureDeployment": true
+  }
+}

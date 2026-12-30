@@ -16,3 +16,11 @@ screenshots/
 playwright/.auth/
 test-results/
 playwright-report/
+lib/
+lib-commonjs/
+lib-esm/
+release/
+temp/
+solution/
+*.sppkg
+.heft/
