@@ -1,0 +1,18 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Local data, evidence and screenshots (may contain internal content)
+data/
+evidence/
+screenshots/
+*.sqlite
+*.db
+playwright/.auth/
+test-results/
+playwright-report/
