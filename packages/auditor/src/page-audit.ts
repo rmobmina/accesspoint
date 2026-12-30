@@ -92,7 +92,7 @@ export async function auditPage(ctx: BrowserContext, url: string, depth: number,
     base.title = c.title;
     base.lang = c.lang;
     base.fingerprint = sha(c.mainText + JSON.stringify(c.outline.map((o) => [o.level, o.text])));
-    base.outline = c.outline.map((o) => ({ level: o.level, text: o.text }));
+    base.outline = c.outline.map((o) => ({ level: o.level, text: o.text, box: o.box }));
     base.images = c.images.map((i) => ({ src: i.src, alt: i.alt, decorative: i.decorative }));
     base.links = c.links.filter((l) => /^https?:/i.test(l.href)).map((l) => ({ href: l.href, text: l.text }));
     base.documents = c.links.filter((l) => DOC_EXT.test(l.href)).map((l) => ({ href: l.href, text: l.text, type: (l.href.match(DOC_EXT)?.[1] ?? '').toLowerCase() }));

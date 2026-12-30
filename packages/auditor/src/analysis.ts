@@ -81,6 +81,9 @@ export function summarize(pages: PageResult[], links: LinkResult[], opts: AuditO
     unableToTest: count((f) => f.status === 'unable-to-test'),
     bySeverity: Object.fromEntries(['critical', 'serious', 'moderate', 'minor'].map((s) => [s, count((f) => f.status === 'failed' && f.severity === s)])),
     /** axe rule-level pass rate across pages; explicitly NOT a compliance score. */
+    /** axe rule × page combinations that passed / failed (denominators for the dashboard). */
+    automatedRulesPassed: passRules,
+    automatedRulesFailed: failRules,
     automatedRulePassRate: passRules + failRules ? Math.round((passRules / (passRules + failRules)) * 1000) / 10 : null,
     brokenLinks: links.filter((l) => l.confirmedBroken).length,
     linksNeedingReview: links.filter((l) => !l.confirmedBroken && !['ok', 'redirect'].includes(l.outcome)).length,

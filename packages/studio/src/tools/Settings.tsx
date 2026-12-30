@@ -18,7 +18,7 @@ export default function Settings() {
   ];
   return (
     <>
-      <ToolHeader title="Settings & Privacy" what="See how AccessPoint is configured and manage the data it keeps in your browser." />
+      <ToolHeader title="Settings" what="See how AccessPoint is configured and manage the data it keeps in your browser." />
       <table className="ap-data" style={{ maxWidth: 760 }}>
         <caption className="ap-sr">Configuration status</caption>
         <tbody>

@@ -18,6 +18,7 @@ Errors are JSON: `{ "error": "message" }`.
 | GET | `/api/audits` | The 100 most recent audits, with summary counts |
 | GET | `/api/audits/:id` | Audit record: `status`, `progress`, full `summary`, and `pages[]` (id, url, title, status, failed, manual) |
 | GET | `/api/audits/:id/pages/:pageId` | Full page result: findings (with evidence), outline, images, links, focus order, coverage, screenshot file names |
+| GET | `/api/audits/:id/findings` | Every non-passed finding across all pages, flattened, each with `pageId`, `pageUrl` and `pageTitle` (feeds the Issues explorer) |
 | GET | `/api/audits/:id/links` | Link check results |
 | GET | `/api/audits/:id/evidence/:file` | Screenshot PNG. File names are validated, so path traversal is impossible. |
 | POST | `/api/audits/:id/cancel` | Cancel a running audit |

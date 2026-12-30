@@ -82,7 +82,7 @@ npm run build
 npm test
 ```
 
-All tests must pass: core 48, studio 7, auditor 7. The auditor tests need a browser (Step 8). If you are only deploying the web part, skip the auditor tests with:
+All tests must pass: core 51, studio 7, auditor 7. The auditor tests need a browser (Step 8). If you are only deploying the web part, skip the auditor tests with:
 
 ```
 npm test -w @accesspoint/core && npm test -w @accesspoint/studio
@@ -231,7 +231,8 @@ Collect these, then fill in everything in one pass:
 | Report formats | `packages/auditor/src/report.ts` |
 | API endpoints | `packages/auditor/src/server.ts` (documented in docs/API.md) |
 | Web part properties | `spfx/src/webparts/accessPoint/AccessPointWebPart.ts` and `loc/` |
-| Styles of the UI | `packages/studio/src/styles.ts` (scoped to `.ap-root`; keep 4.5:1 contrast and visible focus) |
+| Styles of the UI | Design tokens (colours, type, spacing) live in `packages/core/src/design-tokens.ts` and are shared by the UI and the exported HTML reports. Component CSS is in `packages/studio/src/styles.ts` (scoped to `.ap-root`; keep 4.5:1 contrast and visible focus). The core tests check every token text pair is at least 4.5:1. |
+| UI icons | `packages/studio/src/icons.tsx` (a small set of bundled Lucide outline icons; there is no icon download tool) |
 
 After changing `packages/studio`, rebuild the bundle (`npm run build`), **then** rebuild the SPFx package (`npm run build:spfx`). The web part embeds the bundle at build time.
 

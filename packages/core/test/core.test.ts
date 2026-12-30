@@ -376,3 +376,20 @@ describe('component builders', () => {
     expect(safeHref('data:text/html,hi')).toBeNull();
   });
 });
+
+import { TOKENS, TOKEN_CONTRAST_PAIRS, tokensCss } from '../src/design-tokens';
+describe('design tokens', () => {
+  it('every text/background token pair meets 4.5:1', () => {
+    for (const [fg, bg] of TOKEN_CONTRAST_PAIRS) {
+      const r = contrastRatio(parseColor(TOKENS.color[fg])!, parseColor(TOKENS.color[bg])!);
+      expect(r, `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+  it('non-text tokens (focus, control border) meet 3:1 on surfaces', () => {
+    for (const k of ['focus', 'control', 'accent'] as const) for (const bg of ['surface', 'bg'] as const) expect(contrastRatio(parseColor(TOKENS.color[k])!, parseColor(TOKENS.color[bg])!)).toBeGreaterThanOrEqual(3);
+  });
+  it('emits CSS custom properties', () => {
+    expect(tokensCss('.x')).toContain('--ap-text: #171717;');
+    expect(tokensCss('.x')).toContain('--ap-space-4: 16px;');
+  });
+});

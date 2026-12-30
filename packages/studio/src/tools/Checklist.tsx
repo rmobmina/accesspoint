@@ -92,7 +92,7 @@ export default function Checklist() {
   return (
     <>
       <ToolHeader
-        title="WCAG / AODA Checklist"
+        title="Compliance Checklist"
         what="Every success criterion for your target, with how to test it and a place to record manual results with reviewer, date and notes."
         how="Enter the page or site you are reviewing. Results are saved in this browser per page; export CSV to share or archive them."
         limits="A criterion is only marked Passed when a person records it. Automated scans cannot prove conformance on their own."

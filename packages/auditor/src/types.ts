@@ -80,7 +80,7 @@ export interface PageResult {
   findings: PageFinding[];
   passes: { rule: string; count: number }[];
   contrastPasses: { selector: string; text: string; fg: string; bg: string; ratio: string }[];
-  outline: { level: number; text: string }[];
+  outline: { level: number; text: string; box?: Box }[];
   images: { src: string; alt: string | null; decorative: boolean }[];
   links: { href: string; text: string }[];
   documents: { href: string; text: string; type: string }[];

@@ -21,6 +21,7 @@ These are stated plainly so that nobody over-relies on the tool.
 | 200% zoom | Simulated as a 640×400 CSS-pixel viewport. That matches browser zoom on a 1280×800 window, but not "text-only" zoom. |
 | Reflow | Tested only at 320 CSS px. Exempt content (data tables, maps) is not distinguished automatically. |
 | Documents | PDF and Office files are listed for manual review. Their contents are not tested. |
+| Printed reports | The HTML reports have print styles. A PDF made with the browser's “Save as PDF” is **not tagged**, so it is not an accessible document. Share the HTML file when an accessible version is needed. |
 | Media | Captions and audio description are not tested |
 | Root causes | Grouping across pages is heuristic and labelled "Suspected" |
 | Crawling | Crawling follows links and the Site Pages library, within the site path. Pages reachable only through search, or that load content only after user interaction, may be missed. |
@@ -38,7 +39,7 @@ These are stated plainly so that nobody over-relies on the tool.
 | Colour-vision simulation | Uses Machado et al. (2009) matrices. It is an approximation, and individual vision varies. |
 | Readability formulas | Flesch scores apply to English only. They are guidance, not a WCAG requirement. |
 | Image Workshop | Compression results depend on the browser's encoder. Browser canvas export removes EXIF metadata, including location. |
-| Icons | Lucide (ISC licence) is bundled. Brand logos are not included. |
+| Icons | There is no icon download tool. The interface uses a small set of Lucide outline icons (ISC licence), bundled, not loaded from a CDN. |
 
 ## Platform
 

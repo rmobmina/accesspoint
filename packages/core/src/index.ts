@@ -12,3 +12,4 @@ export * from './markdown.js';
 export * from './components.js';
 
 export const ACCESSPOINT_CORE_VERSION = '0.1.0';
+export * from './design-tokens.js';

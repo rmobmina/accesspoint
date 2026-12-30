@@ -20,7 +20,7 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.once('listening', r));
 const url = `http://127.0.0.1:${server.address().port}/`;
 
-const tools = ['home', 'auditor', 'checklist', 'colour', 'typography', 'layout', 'images', 'icons', 'builder', 'markdown', 'devtools', 'simulator', 'designsystem', 'help', 'settings'];
+const tools = ['home', 'auditor', 'checklist', 'colour', 'typography', 'layout', 'images', 'builder', 'markdown', 'devtools', 'simulator', 'designsystem', 'help', 'settings'];
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const page = await context.newPage();

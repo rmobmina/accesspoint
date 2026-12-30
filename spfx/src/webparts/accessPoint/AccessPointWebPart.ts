@@ -32,19 +32,18 @@ type Studio = typeof import('@accesspoint/studio-bundle');
 const TOOLS: [string, string][] = [
   ['home', 'Home'],
   ['auditor', 'Site Auditor'],
-  ['checklist', 'WCAG / AODA Checklist'],
+  ['checklist', 'Compliance Checklist'],
   ['colour', 'Colour Laboratory'],
   ['typography', 'Typography Studio'],
   ['layout', 'Layout & CSS Lab'],
   ['images', 'Image Workshop'],
-  ['icons', 'Icon Library'],
   ['builder', 'Component Builder'],
   ['markdown', 'Markdown Playground'],
   ['devtools', 'Developer Toolbox'],
   ['simulator', 'Accessibility Simulator'],
   ['designsystem', 'Design System'],
   ['help', 'Help Centre'],
-  ['settings', 'Settings & Privacy'],
+  ['settings', 'Settings'],
 ];
 
 export default class AccessPointWebPart extends BaseClientSideWebPart<IAccessPointWebPartProps> {

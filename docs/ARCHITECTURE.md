@@ -67,6 +67,8 @@
 
 - **React is bundled inside the studio.** SPFx ships its own React. Bundling ours and mounting it into a DOM node avoids version clashes and keeps the web part independent of the SPFx React version.
 - **The config file lives in a document library**, so owners can change the design system without a developer or a redeploy, with version history built in.
+- **One design system, two outputs.** Colour, type, spacing and radius tokens live in `packages/core/src/design-tokens.ts`. `tokensCss()` emits them as `--ap-*` CSS variables for both the studio (`styles.ts`) and the exported HTML reports (`report.ts`), so they look the same. Base element styles use `:where()` (zero specificity), so component classes always win.
+- **No icon library feature.** The UI uses a fixed set of tree-shaken Lucide outline icons (`packages/studio/src/icons.tsx`). They are decorative (`aria-hidden`) unless they are given a label.
 - **The auditor is separate and optional.** Browser automation can't run inside SharePoint. Keeping it optional means the Studio delivers value with zero infrastructure.
 - **Results are evidence-first.** Every finding carries a selector, a box, an optional HTML snippet, measurements, and a stable fingerprint (used for regression diffs).
 - **Honest statuses.** Unknowns are never passes. axe's "incomplete" results become manual review. Unauthorised pages are "not tested".

@@ -97,7 +97,12 @@ export interface AppContextValue {
   navigate: (tool: string, params?: Record<string, string>) => void;
   params: Record<string, string>;
   announce: (msg: string) => void;
+  /** Title of the navigation group the current tool belongs to (breadcrumb). */
+  section?: string;
 }
 
 export const AppContext = createContext<AppContextValue>(null as unknown as AppContextValue);
 export const useApp = () => useContext(AppContext);
+
+/** Hide unfilled template placeholders ("TODO: …") from end users. */
+export const cfgText = (s: string | undefined | null): string => (s && !/^\s*TODO\b/i.test(s) && !/TODO-TENANT/i.test(s) ? s : '');

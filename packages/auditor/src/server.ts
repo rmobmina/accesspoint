@@ -82,6 +82,17 @@ export function createApp() {
     return p ? res.json(p) : res.status(404).json({ error: 'Not found' });
   });
 
+  /** All findings across pages, flattened (Issues explorer). Passed results are omitted. */
+  app.get('/api/audits/:id/findings', (req, res) => {
+    const a = repo.getAudit(String(req.params.id));
+    if (!a) return res.status(404).json({ error: 'Not found' });
+    res.json(
+      repo.pages(a.id).flatMap((p) =>
+        p.findings.filter((f) => f.status !== 'passed').map((f) => ({ ...f, pageId: p.id, pageUrl: p.url, pageTitle: p.title })),
+      ),
+    );
+  });
+
   app.get('/api/audits/:id/links', (req, res) => res.json(repo.links(String(req.params.id))));
 
   app.get('/api/audits/:id/evidence/:file', (req, res) => {

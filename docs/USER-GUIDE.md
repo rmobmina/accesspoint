@@ -30,19 +30,19 @@ Findings are also labelled with three other properties:
 
 | Tool | Use it to |
 |---|---|
-| **Colour Laboratory** | Check contrast with the full maths shown, find the nearest accessible colour, generate accessible palettes, build a contrast matrix, export CSS/JSON tokens |
+| **Site Auditor** | A four-step setup (what to scan, how much, which standard, review), a live progress view, then a results dashboard: Overview (metrics with denominators and coverage charts), Checklist grouped by WCAG principle, an Issues explorer with filters, grouping and evidence (what was tested, what was observed, why it matters, how to fix it), Manual reviews, Pages, a Visual Inspector (screenshot with zoom and numbered markers for issues, focus order and headings, plus a text list of the same markers), Broken links and Details. Export reports from the Export menu. |
+| **Colour Laboratory** | Tabs: Contrast (preview, ratio, closest passing colours with Apply, and the full maths under *Mathematical evidence*), Palette Generator (lock or copy each colour), Contrast Matrix, Colour Replacement, Colour Utilities, Themes and Colour Vision |
 | **Typography Studio** | Build type scales, convert units, create zoom-safe `clamp()` values, check readability and plain language |
 | **Layout & CSS Lab** | Aspect ratios, object-fit, grid/flex snippets, shadows, gradients, breakpoints |
 | **Image Workshop** | Resize, crop, compress to a target size, convert to WebP, pick colours, extract a palette, make QR codes. All processing is local. |
-| **Icon Library** | Download icons as SVG or PNG in approved colours, with contrast checks |
 | **Component Builder** | Fill in a form and get accessible HTML for cards, alerts, buttons, tables, FAQs, statistics, quick links, contact cards and hero banners. Copy it into your Markdown/HTML web part. |
 | **Markdown Playground** | Paste content before publishing. You get a safe preview and an accessibility report with line numbers. |
 | **Developer Toolbox** | JSON/CSV converters, diff, regex tester, URL tools, **SharePoint link cleaner** (removes Safe Links and tracking), HTML → Markdown, ARIA reference |
 | **Accessibility Simulator** | See content as people with colour-vision deficiencies, low vision or zoom would, plus text-spacing and narrow-screen tests |
 | **Design System** | The organization's approved colours, pairs, fonts and spacing |
-| **WCAG / AODA Checklist** | Record manual review results per success criterion. Export to CSV. |
+| **Compliance Checklist** | Record manual review results per success criterion. Export to CSV. |
 | **Help Centre** | Guides, publishing checklist, glossary |
-| **Settings & Privacy** | See what is stored in your browser and clear it |
+| **Settings** | See what is stored in your browser and clear it |
 
 ## Publishing checklist (short)
 
