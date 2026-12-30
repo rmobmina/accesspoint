@@ -1,39 +1,42 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
   "solution": {
-    "name": "accesspoint-spfx-client-side-solution",
+    "name": "accesspoint-client-side-solution",
     "id": "6c8f6b8c-44db-4f58-a01d-e4128f157f88",
     "version": "1.0.0.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "developer": {
-      "name": "",
-      "websiteUrl": "",
-      "privacyUrl": "",
-      "termsOfUseUrl": "",
+      "name": "TODO: Ministry / branch name",
+      "websiteUrl": "https://TODO-TENANT.sharepoint.com/sites/AccessPoint",
+      "privacyUrl": "https://TODO-TENANT.sharepoint.com/sites/AccessPoint",
+      "termsOfUseUrl": "https://TODO-TENANT.sharepoint.com/sites/AccessPoint",
       "mpnId": "Undefined-1.24.2"
     },
     "metadata": {
       "shortDescription": {
-        "default": "accesspoint-spfx description"
+        "default": "AccessPoint: accessibility auditor and design studio for SharePoint."
       },
       "longDescription": {
-        "default": "accesspoint-spfx description"
+        "default": "Accessibility & compliance auditing (WCAG 2.0 AA / AODA) with evidence, plus a client-side Design Studio and Help Centre. All design tools run in the browser; no data is sent to external services."
       },
       "screenshotPaths": [],
       "videoUrl": "",
-      "categories": []
+      "categories": [
+        "Site Design",
+        "Productivity"
+      ]
     },
     "features": [
       {
-        "title": "accesspoint-spfx Feature",
-        "description": "The feature that activates elements of the accesspoint-spfx solution.",
+        "title": "AccessPoint",
+        "description": "Adds the AccessPoint web part.",
         "id": "d414a42a-487b-48e4-bcb7-51d0c6074c7b",
         "version": "1.0.0.0"
       }
     ]
   },
   "paths": {
-    "zippedPackage": "solution/accesspoint-spfx.sppkg"
+    "zippedPackage": "solution/accesspoint.sppkg"
   }
 }

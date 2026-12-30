@@ -1,0 +1,10 @@
+{
+  "name": "@accesspoint/studio-bundle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Built output of packages/studio (run `npm run build` at repo root). Self-contained; consumed by spfx/ via a file: dependency.",
+  "main": "accesspoint-studio.js",
+  "module": "accesspoint-studio.js",
+  "types": "accesspoint-studio.d.ts",
+  "sideEffects": false
+}

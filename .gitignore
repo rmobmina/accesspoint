@@ -24,3 +24,8 @@ temp/
 solution/
 *.sppkg
 .heft/
+dist-site/
+packages/studio/bundle/accesspoint-studio.js
+
+# Auditor CLI reports (contain screenshots of internal pages)
+reports/

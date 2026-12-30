@@ -1,0 +1,5 @@
+.env
+.auth/
+data/
+dist/
+reports/

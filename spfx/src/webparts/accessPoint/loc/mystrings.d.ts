@@ -1,16 +1,15 @@
 declare interface IAccessPointWebPartStrings {
   PropertyPaneDescription: string;
   BasicGroupName: string;
-  DescriptionFieldLabel: string;
-  AppLocalEnvironmentSharePoint: string;
-  AppLocalEnvironmentTeams: string;
-  AppLocalEnvironmentOffice: string;
-  AppLocalEnvironmentOutlook: string;
-  AppSharePointEnvironment: string;
-  AppTeamsTabEnvironment: string;
-  AppOfficeEnvironment: string;
-  AppOutlookEnvironment: string;
-  UnknownEnvironment: string;
+  ConfigUrlLabel: string;
+  ConfigUrlDescription: string;
+  InitialToolLabel: string;
+  AuditorGroupName: string;
+  AuditorHelp: string;
+  AuditorApiUrlLabel: string;
+  AuditorAppIdUriLabel: string;
+  Loading: string;
+  LoadError: string;
 }
 
 declare module 'AccessPointWebPartStrings' {

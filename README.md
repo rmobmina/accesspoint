@@ -1,54 +1,74 @@
 # AccessPoint
 
-**Enterprise SharePoint Accessibility, Visual Quality Assurance & Compliance Auditor**
+**A SharePoint accessibility auditor, design studio and help centre**, built for AODA/IASR and WCAG 2.0 AA, with optional WCAG 2.1/2.2 and AAA.
 
-AccessPoint audits SharePoint Online sites, including custom Markdown, HTML, CSS and SPFx components, against AODA/IASR and WCAG 2.0 AA (with optional WCAG 2.1/2.2 and AAA). It produces **verifiable evidence** for every result: exact measurements, contrast calculations, annotated screenshots, source references and SharePoint-specific remediation steps.
+- **Design Studio and Help Centre.** A SharePoint web part with 15 tools:
+  - Colour Laboratory (contrast with full maths, palette generator, accessible replacements)
+  - Typography, Layout/CSS, and Image Workshop
+  - Icons, Component Builder, and the Markdown Playground (sandboxed preview plus accessibility report)
+  - Developer Toolbox, Accessibility Simulator, Design System, Checklist, and Help Centre
 
-> Status: project initialized. No application code yet. See [`docs/SPEC.md`](docs/SPEC.md) for the full requirements and [Roadmap](#roadmap) for build order.
+  **Everything runs in the browser. Nothing is sent anywhere.**
+- **Site Auditor.** Audits live SharePoint pages with a real browser and gives **evidence** for every result:
+  - contrast calculations
+  - annotated screenshots
+  - keyboard focus order
+  - 200% zoom and reflow tests
+  - broken links
+  - SharePoint web-part attribution
+  - root-cause grouping and regression comparison
+  - HTML, Excel, CSV and JSON reports
 
-## Core principles
+  Use it from the web part, through an optional service, or as a CLI.
 
-- **Evidence over assertions.** Every finding traces to real observed evidence. Nothing is fabricated: no screenshots, HTML, calculations or scores.
-- **Honest about limits.** Automated testing never claims full WCAG or legal compliance. Anything that can't be verified is marked *Manual review required* or *Unable to test*, and is never silently skipped.
-- **Four separate categories:** AODA regulatory requirements · WCAG accessibility requirements · organizational design standards · general website quality.
-- **Read-only and least privilege.** Microsoft Entra ID delegated auth only. No password handling, no MFA bypass, no changes to production content, and no internal content sent to external services.
-- **Built for handover.** Modular, configuration-driven rules, and documentation that lets another employee run and extend the tool.
+> Automated testing finds some, not all, accessibility barriers. AccessPoint never certifies compliance. Anything it can't verify is marked *Manual review required* or *Unable to test*.
 
-## Planned stack
+## Start here
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | React + TypeScript, accessible components and charts |
-| Backend | Node.js + TypeScript (Express) |
-| Browser automation | Playwright (screenshots, keyboard, viewports) |
-| Rules | axe-core + custom SharePoint, Markdown and visual rules |
-| Auth / data | MSAL (Entra ID), Microsoft Graph, SharePoint REST |
-| Storage | SQLite (dev) → PostgreSQL (enterprise) |
-| Exports | ExcelJS, accessible PDF/HTML, CSV, JSON |
-| Tests | Vitest + synthetic known-pass/known-fail pages |
+| You are… | Read |
+|---|---|
+| An AI assistant setting this up | [AGENTS.md](AGENTS.md) |
+| The person handing it over | [HANDOVER.md](HANDOVER.md) |
+| Deploying to SharePoint | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Configuring colours, fonts, rules | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) · [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md) |
+| Using it | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) |
+| Developing | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/API.md](docs/API.md) |
+| Reviewing security or limits | [docs/SECURITY.md](docs/SECURITY.md) · [docs/KNOWN-LIMITATIONS.md](docs/KNOWN-LIMITATIONS.md) |
 
-## Operating modes
+## Quick start (Node 22.14+)
 
-1. **Full Site Audit**: crawl and inspect an entire SharePoint site
-2. **Single Page Audit**
-3. **Component Inspector**: inspect one custom component
-4. **Markdown Playground**: paste Markdown/HTML/CSS and test it before publishing (no SharePoint auth needed)
-5. **Design System Audit**: find visual inconsistencies across pages
-6. **Regression Audit**: compare against previous audits
+```
+npm install
+npx playwright install chromium   # only for the auditor; or set BROWSER_CHANNEL=msedge
+npm run build
+npm run verify                    # typecheck + tests + real-browser checks
+npm run dev:studio                # UI at http://localhost:5173
+npm run build:spfx                # → spfx/sharepoint/solution/accesspoint.sppkg
+npm run doctor                    # what's missing / still TODO
+```
 
-## Roadmap
+Audit a page from your laptop:
 
-| Phase | Scope |
-| --- | --- |
-| 1 | Authentication, crawling, axe-core, custom contrast engine, basic dashboard |
-| 2 | Screenshot evidence, math evidence, compliance checklist, broken links |
-| 3 | SharePoint web part detection, remediation guidance, keyboard testing, reports |
-| 4 | Historical comparison, root-cause grouping, document auditing, team workflows |
-| 5 | Security hardening, validation, performance, handover documentation |
+```
+npm run login -- --url https://<tenant>.sharepoint.com/sites/<site>
+npm run audit -- --url "https://<tenant>.sharepoint.com/sites/<site>/SitePages/Home.aspx"
+```
+
+## Repository layout
+
+```
+packages/core      contrast/colour maths, WCAG data, Markdown linter, component builders (tested)
+packages/studio    React UI → one self-contained bundle consumed by the web part
+packages/auditor   Playwright + axe-core audit service and CLI, reports
+spfx/              SharePoint Framework 1.24.2 web part (.sppkg)
+config/            organization config template (upload to a document library)
+docs/              guides; docs/SPEC.md has the original requirements
+scripts/doctor.mjs environment and configuration checker
+```
 
 ## References
 
 - [Ontario: How to make websites accessible](https://www.ontario.ca/page/how-make-websites-accessible)
 - [O. Reg. 191/11: Integrated Accessibility Standards](https://www.ontario.ca/laws/regulation/110191)
-- [WCAG 2.0](https://www.w3.org/TR/WCAG20/) · [Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- [axe-core](https://github.com/dequelabs/axe-core) · [Playwright](https://playwright.dev/docs/intro)
+- [WCAG 2.0](https://www.w3.org/TR/WCAG20/) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- [axe-core](https://github.com/dequelabs/axe-core) · [Playwright](https://playwright.dev) · [SharePoint Framework](https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview)

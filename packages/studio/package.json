@@ -1,0 +1,39 @@
+{
+  "name": "@accesspoint/studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AccessPoint Design Studio + Auditor UI. Runs fully client-side. Built into a self-contained bundle mounted by the SPFx web part.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build --mode bundle",
+    "build:site": "vite build --mode site",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "npm run build:site && node test/e2e.mjs"
+  },
+  "dependencies": {
+    "@accesspoint/core": "0.1.0",
+    "axe-core": "^4.10.3",
+    "diff": "^8.0.2",
+    "dompurify": "^3.2.6",
+    "lucide": "^0.544.0",
+    "qrcode": "^1.5.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "turndown": "^7.2.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "18.2.79",
+    "@types/react-dom": "18.2.25",
+    "@types/turndown": "^5.0.5",
+    "@vitejs/plugin-react": "^5.1.0",
+    "jsdom": "^26.1.0",
+    "playwright": "^1.57.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.3.0",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,16 +1,15 @@
 define([], function() {
   return {
-    "PropertyPaneDescription": "Description",
-    "BasicGroupName": "Group Name",
-    "DescriptionFieldLabel": "Description Field",
-    "AppLocalEnvironmentSharePoint": "The app is running on your local environment as SharePoint web part",
-    "AppLocalEnvironmentTeams": "The app is running on your local environment as Microsoft Teams app",
-    "AppLocalEnvironmentOffice": "The app is running on your local environment in office.com",
-    "AppLocalEnvironmentOutlook": "The app is running on your local environment in Outlook",
-    "AppSharePointEnvironment": "The app is running on SharePoint page",
-    "AppTeamsTabEnvironment": "The app is running in Microsoft Teams",
-    "AppOfficeEnvironment": "The app is running in office.com",
-    "AppOutlookEnvironment": "The app is running in Outlook",
-    "UnknownEnvironment": "The app is running in an unknown environment"
+    "PropertyPaneDescription": "AccessPoint: accessibility auditing, design studio and help centre.",
+    "BasicGroupName": "Configuration",
+    "ConfigUrlLabel": "Configuration file URL",
+    "ConfigUrlDescription": "Link to accesspoint.config.json in a document library, e.g. /sites/AccessPoint/Shared Documents/accesspoint.config.json. Leave empty to use built-in defaults.",
+    "InitialToolLabel": "Tool to open first",
+    "AuditorGroupName": "Site Auditor service (optional)",
+    "AuditorHelp": "Leave empty to use the values in the configuration file. Only needed if your administrator gave you different values for this page.",
+    "AuditorApiUrlLabel": "Auditor API URL",
+    "AuditorAppIdUriLabel": "Auditor app ID URI (Entra ID)",
+    "Loading": "Loading AccessPoint…",
+    "LoadError": "AccessPoint could not load. Refresh the page; if it continues, contact the site owner."
   }
 });

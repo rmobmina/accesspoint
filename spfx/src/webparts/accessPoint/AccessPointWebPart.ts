@@ -1,126 +1,137 @@
-import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+/**
+ * AccessPoint SharePoint web part.
+ *
+ * This file is deliberately thin. The whole application (React UI, Design Studio, Help Centre,
+ * auditor client) lives in packages/studio and is built into ONE self-contained ES module
+ * (packages/studio/bundle/accesspoint-studio.js, React included) that this web part loads on demand.
+ * Keeping React inside the bundle avoids "two copies of React" problems with SPFx.
+ *
+ * Properties (edit the web part → property pane):
+ *   configUrl      – URL of accesspoint.config.json in a SharePoint document library (org design system etc.)
+ *   initialTool    – which tool opens first (home, colour, markdown, auditor, …)
+ *   auditorApiUrl  – optional override of config.auditor.apiUrl
+ *   auditorAppIdUri – optional override of config.auditor.apiAppIdUri (Entra app ID URI, e.g. api://<client-id>)
+ */
 import { Version } from '@microsoft/sp-core-library';
-import {
-  type IPropertyPaneConfiguration,
-  PropertyPaneTextField
-} from '@microsoft/sp-property-pane';
+import { type IPropertyPaneConfiguration, PropertyPaneDropdown, PropertyPaneTextField, PropertyPaneLabel } from '@microsoft/sp-property-pane';
 import { BaseClientSideWebPart } from '@microsoft/sp-webpart-base';
-import { IReadonlyTheme } from '@microsoft/sp-component-base';
-
+import type { IReadonlyTheme } from '@microsoft/sp-component-base';
 import * as strings from 'AccessPointWebPartStrings';
-import AccessPoint from './components/AccessPoint';
-import { IAccessPointProps } from './components/IAccessPointProps';
 
 export interface IAccessPointWebPartProps {
-  description: string;
+  configUrl: string;
+  initialTool: string;
+  auditorApiUrl: string;
+  auditorAppIdUri: string;
 }
 
-export default class AccessPointWebPart extends BaseClientSideWebPart<IAccessPointWebPartProps> {
+import type { AccessPointHandle, AccessPointMountOptions } from '@accesspoint/studio-bundle';
 
-  private _isDarkTheme: boolean = false;
-  private _environmentMessage: string = '';
-  private _root: Root | undefined;
+type Studio = typeof import('@accesspoint/studio-bundle');
+
+const TOOLS: [string, string][] = [
+  ['home', 'Home'],
+  ['auditor', 'Site Auditor'],
+  ['checklist', 'WCAG / AODA Checklist'],
+  ['colour', 'Colour Laboratory'],
+  ['typography', 'Typography Studio'],
+  ['layout', 'Layout & CSS Lab'],
+  ['images', 'Image Workshop'],
+  ['icons', 'Icon Library'],
+  ['builder', 'Component Builder'],
+  ['markdown', 'Markdown Playground'],
+  ['devtools', 'Developer Toolbox'],
+  ['simulator', 'Accessibility Simulator'],
+  ['designsystem', 'Design System'],
+  ['help', 'Help Centre'],
+  ['settings', 'Settings & Privacy'],
+];
+
+export default class AccessPointWebPart extends BaseClientSideWebPart<IAccessPointWebPartProps> {
+  private _handle: AccessPointHandle | undefined;
+  private _themePrimary: string | undefined;
+
+  private _options(): AccessPointMountOptions {
+    const p = this.properties;
+    const user = this.context.pageContext.user;
+    const appIdUri = (p.auditorAppIdUri || '').trim();
+    return {
+      configUrl: (p.configUrl || '').trim() || undefined,
+      // Web-part overrides for the auditor; everything else comes from the config file.
+      config: p.auditorApiUrl || appIdUri ? { auditor: { ...(p.auditorApiUrl ? { apiUrl: p.auditorApiUrl.trim() } : {}), ...(appIdUri ? { apiAppIdUri: appIdUri } : {}) } } : undefined,
+      user: { displayName: user.displayName, email: user.email },
+      siteUrl: this.context.pageContext.web.absoluteUrl,
+      theme: { primary: this._themePrimary },
+      initialTool: p.initialTool || 'home',
+      // Entra ID token for the auditing service (only used when the auditor is configured).
+      // Requires the API permission request in config/package-solution.json to be approved by an admin.
+      // `resource` is the auditor's app ID URI from the config file (or the web-part override above).
+      getAuditorToken: async (resource: string) => {
+        const provider = await this.context.aadTokenProviderFactory.getTokenProvider();
+        return provider.getToken(resource);
+      },
+    };
+  }
 
   public render(): void {
-    const element: React.ReactElement<IAccessPointProps> = React.createElement(
-      AccessPoint,
-      {
-        description: this.properties.description,
-        isDarkTheme: this._isDarkTheme,
-        environmentMessage: this._environmentMessage,
-        userDisplayName: this.context.pageContext.user.displayName
-      }
-    );
-
-    if (!this._root) {
-      this._root = createRoot(this.domElement);
-    }
-
-    this._root.render(element);
-  }
-
-  protected onInit(): Promise<void> {
-    return this._getEnvironmentMessage().then(message => {
-      this._environmentMessage = message;
-    });
-  }
-
-
-
-  private _getEnvironmentMessage(): Promise<string> {
-    if (!!this.context.sdks.microsoftTeams) { // running in Teams, office.com or Outlook
-      return this.context.sdks.microsoftTeams.teamsJs.app.getContext()
-        .then(context => {
-          let environmentMessage: string = '';
-          switch (context.app.host.name) {
-            case 'Office': // running in Office
-              environmentMessage = this.context.isServedFromLocalhost ? strings.AppLocalEnvironmentOffice : strings.AppOfficeEnvironment;
-              break;
-            case 'Outlook': // running in Outlook
-              environmentMessage = this.context.isServedFromLocalhost ? strings.AppLocalEnvironmentOutlook : strings.AppOutlookEnvironment;
-              break;
-            case 'Teams': // running in Teams
-            case 'TeamsModern':
-              environmentMessage = this.context.isServedFromLocalhost ? strings.AppLocalEnvironmentTeams : strings.AppTeamsTabEnvironment;
-              break;
-            default:
-              environmentMessage = strings.UnknownEnvironment;
-          }
-
-          return environmentMessage;
-        });
-    }
-
-    return Promise.resolve(this.context.isServedFromLocalhost ? strings.AppLocalEnvironmentSharePoint : strings.AppSharePointEnvironment);
-  }
-
-  protected onThemeChanged(currentTheme: IReadonlyTheme | undefined): void {
-    if (!currentTheme) {
+    if (this._handle) {
+      this._handle.update(this._options());
       return;
     }
+    this.domElement.innerHTML = `<p role="status" style="padding:16px;font:14px 'Segoe UI',sans-serif">${strings.Loading}</p>`;
+    import(/* webpackChunkName: 'accesspoint-studio' */ '@accesspoint/studio-bundle')
+      .then((studio: Studio) => {
+        if (this._handle) return;
+        this.domElement.innerHTML = '';
+        this._handle = studio.mount(this.domElement, this._options());
+      })
+      .catch((e: Error) => {
+        this.domElement.innerHTML = `<div role="alert" style="padding:16px;font:14px 'Segoe UI',sans-serif;border:2px solid #B10E1C">${strings.LoadError} ${String(e && e.message).replace(/[<>&]/g, '')}</div>`;
+      });
+  }
 
-    this._isDarkTheme = !!currentTheme.isInverted;
-    const {
-      semanticColors
-    } = currentTheme;
-
-    if (semanticColors) {
-      this.domElement.style.setProperty('--bodyText', semanticColors.bodyText || null);
-      this.domElement.style.setProperty('--link', semanticColors.link || null);
-      this.domElement.style.setProperty('--linkHovered', semanticColors.linkHovered || null);
-    }
-
+  protected onThemeChanged(theme: IReadonlyTheme | undefined): void {
+    this._themePrimary = theme?.palette?.themePrimary;
+    if (this._handle) this._handle.update(this._options());
   }
 
   protected onDispose(): void {
-    this._root?.unmount();
-    this._root = undefined;
+    this._handle?.unmount();
+    this._handle = undefined;
   }
 
   protected get dataVersion(): Version {
     return Version.parse('1.0');
   }
 
+  protected get disableReactivePropertyChanges(): boolean {
+    return true; // apply property changes when the pane's Apply button is pressed
+  }
+
   protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
     return {
       pages: [
         {
-          header: {
-            description: strings.PropertyPaneDescription
-          },
+          header: { description: strings.PropertyPaneDescription },
           groups: [
             {
               groupName: strings.BasicGroupName,
               groupFields: [
-                PropertyPaneTextField('description', {
-                  label: strings.DescriptionFieldLabel
-                })
-              ]
-            }
-          ]
-        }
-      ]
+                PropertyPaneTextField('configUrl', { label: strings.ConfigUrlLabel, description: strings.ConfigUrlDescription }),
+                PropertyPaneDropdown('initialTool', { label: strings.InitialToolLabel, options: TOOLS.map(([key, text]) => ({ key, text })) }),
+              ],
+            },
+            {
+              groupName: strings.AuditorGroupName,
+              groupFields: [
+                PropertyPaneLabel('auditorHelp', { text: strings.AuditorHelp }),
+                PropertyPaneTextField('auditorApiUrl', { label: strings.AuditorApiUrlLabel }),
+                PropertyPaneTextField('auditorAppIdUri', { label: strings.AuditorAppIdUriLabel }),
+              ],
+            },
+          ],
+        },
+      ],
     };
   }
 }

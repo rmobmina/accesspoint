@@ -1,0 +1,61 @@
+{
+  "$comment": "AccessPoint organization configuration. Copy to accesspoint.config.json, fill in the TODO values, then upload it to a SharePoint document library and paste its URL into the web part's 'Configuration file URL' setting. Admins can edit it later without redeploying. Every key is optional; omitted keys use built-in defaults.",
+  "organization": {
+    "name": "TODO: Team or branch name",
+    "accessibilityContact": "TODO: accessibility lead name or team mailbox",
+    "standardsUrl": ""
+  },
+  "compliance": {
+    "wcagVersion": "2.0",
+    "level": "AA",
+    "aoda": true
+  },
+  "renderer": {
+    "$comment": "What the team's custom Markdown/HTML web part accepts. If it strips <style> blocks, set allowStyleTag=false and builders output inline styles.",
+    "allowHtml": true,
+    "allowInlineStyles": true,
+    "allowStyleTag": false,
+    "expectedFirstHeadingLevel": 2
+  },
+  "preview": {
+    "$comment": "Hosts that previews may load images from. Everything else is blocked by the preview's Content-Security-Policy.",
+    "allowedImageHosts": ["https://TODO-TENANT.sharepoint.com"]
+  },
+  "designSystem": {
+    "strictMode": false,
+    "colors": [
+      { "name": "Brand green", "hex": "#145B43", "role": "primary" },
+      { "name": "Text", "hex": "#1A1A1A", "role": "text" },
+      { "name": "Background", "hex": "#FFFFFF", "role": "background" },
+      { "name": "Link", "hex": "#0F5BA8", "role": "link" }
+    ],
+    "approvedPairs": [],
+    "fonts": ["Arial, Helvetica, sans-serif", "\"Segoe UI\", \"Segoe UI Web (West European)\", sans-serif"],
+    "typeScale": { "basePx": 16, "ratio": 1.25, "lineHeight": 1.5 },
+    "spacingBasePx": 4,
+    "radiiPx": [0, 4, 8],
+    "iconSizesPx": [16, 24, 32, 48],
+    "breakpointsPx": [480, 768, 1024, 1280],
+    "image": { "bannerRatio": "19:2", "cardRatio": "16:9", "maxUploadKb": 500, "preferredFormat": "image/webp" }
+  },
+  "plainLanguage": {
+    "maxSentenceWords": 25,
+    "phrases": {}
+  },
+  "linting": {
+    "ambiguousLinkText": [],
+    "genericAltText": []
+  },
+  "help": {
+    "$comment": "Extra Help Centre links (e.g. internal SharePoint pages). Shown alongside the built-in articles.",
+    "links": [
+      { "title": "Ontario: How to make websites accessible", "url": "https://www.ontario.ca/page/how-make-websites-accessible" },
+      { "title": "O. Reg. 191/11 Integrated Accessibility Standards", "url": "https://www.ontario.ca/laws/regulation/110191" }
+    ]
+  },
+  "auditor": {
+    "$comment": "Leave apiUrl empty until the auditing backend (packages/auditor) is deployed. The Design Studio works without it.",
+    "apiUrl": "",
+    "apiAppIdUri": ""
+  }
+}

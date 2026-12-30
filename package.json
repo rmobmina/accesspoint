@@ -4,19 +4,26 @@
   "version": "0.1.0",
   "description": "AccessPoint: SharePoint Accessibility, Design & Website Quality Centre",
   "workspaces": [
-    "packages/core"
-    
-    
+    "packages/core",
+    "packages/studio",
+    "packages/auditor"
   ],
   "engines": {
     "node": ">=22.14.0 <23.0.0"
   },
   "scripts": {
+    "setup": "npm install && npx playwright install chromium && npm run build",
     "build": "npm run build -w @accesspoint/core && npm run build -w @accesspoint/studio && npm run build -w @accesspoint/auditor",
+    "build:spfx": "npm run build -w @accesspoint/core && npm run build -w @accesspoint/studio && npm --prefix spfx install && npm --prefix spfx run build",
     "test": "npm run test -w @accesspoint/core && npm run test -w @accesspoint/studio && npm run test -w @accesspoint/auditor",
+    "test:e2e": "npm run test:e2e -w @accesspoint/studio",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "verify": "npm run typecheck && npm run test && npm run test:e2e",
     "dev:studio": "npm run dev -w @accesspoint/studio",
     "dev:auditor": "npm run dev -w @accesspoint/auditor",
-    "audit": "npm run cli -w @accesspoint/auditor --",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "start:auditor": "npm run build -w @accesspoint/core && npm run build -w @accesspoint/auditor && npm run start -w @accesspoint/auditor",
+    "login": "npm run login -w @accesspoint/auditor --",
+    "audit": "npm run cli -w @accesspoint/auditor -- audit",
+    "doctor": "node scripts/doctor.mjs"
   }
 }
